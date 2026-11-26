@@ -8,6 +8,7 @@ const musicButton = document.getElementById("music-toggle");
 const fullscreenButton = document.getElementById("fullscreen-toggle");
 const pageStatus = document.getElementById("page-status");
 const confettiLayer = document.getElementById("confetti-layer");
+let confettiTimeout;
 
 openLetterButton.addEventListener("click", () => {
     letter.showModal();
@@ -15,6 +16,9 @@ openLetterButton.addEventListener("click", () => {
 });
 
 closeLetterButton.addEventListener("click", () => letter.close());
+
+document.getElementById("wish-button").addEventListener("click", sendBirthdayWish);
+document.getElementById("wish-button-bottom").addEventListener("click", sendBirthdayWish);
 
 letter.addEventListener("click", (event) => {
     if (event.target === letter) {
@@ -65,11 +69,11 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 function launchConfetti() {
-    const symbols = ["♥", "✦", "✧", "♡"];
-    const colors = ["#ff9fca", "#ffd1e5", "#f7c978", "#d9a8ff", "#ffffff"];
+    const symbols = ["♥", "✦", "✧", "♡", "★"];
+    const colors = ["#ff9fca", "#ffd1e5", "#f7c978", "#d9a8ff", "#ffffff", "#ff739f"];
     const fragment = document.createDocumentFragment();
 
-    for (let index = 0; index < 56; index += 1) {
+    for (let index = 0; index < 90; index += 1) {
         const piece = document.createElement("span");
         piece.className = "confetti";
         piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
@@ -83,5 +87,11 @@ function launchConfetti() {
     }
 
     confettiLayer.replaceChildren(fragment);
-    window.setTimeout(() => confettiLayer.replaceChildren(), 5500);
+    window.clearTimeout(confettiTimeout);
+    confettiTimeout = window.setTimeout(() => confettiLayer.replaceChildren(), 5500);
+}
+
+function sendBirthdayWish() {
+    launchConfetti();
+    pageStatus.textContent = "A little birthday magic, sent with love.";
 }

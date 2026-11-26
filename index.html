@@ -3,82 +3,156 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#190c21">
-    <meta name="description" content="A little birthday surprise made with love for Abhi.">
-    <title>For Abhi, with love</title>
+    <meta name="theme-color" content="#180b25">
+    <meta name="description" content="A birthday celebration made with love for Abhi.">
+    <title>Happy Birthday, Abhi ♥</title>
     <link rel="stylesheet" href="file/default.css">
     <script src="file/birthday.js" defer></script>
 </head>
 <body>
-    <main class="birthday-page">
-        <div class="ambient ambient-one" aria-hidden="true"></div>
-        <div class="ambient ambient-two" aria-hidden="true"></div>
-        <div class="sparkles" aria-hidden="true">✦ <span>✧</span> · ✦ · <span>✧</span></div>
-
-        <header class="topbar">
-            <a class="signature" href="#home" aria-label="Back to the birthday greeting">
-                <span class="signature-heart" aria-hidden="true">♥</span>
-                <span>made for you</span>
-            </a>
-            <div class="topbar-actions">
-                <button class="icon-button" id="music-toggle" type="button" aria-label="Play birthday music" aria-pressed="false">
-                    <span aria-hidden="true">♫</span>
-                    <span class="button-label">Music</span>
-                </button>
-                <button class="icon-button" id="fullscreen-toggle" type="button" aria-label="Enter full screen">
-                    <span aria-hidden="true">⛶</span>
-                    <span class="button-label">Full screen</span>
-                </button>
-            </div>
-            <span class="visually-hidden" id="page-status" aria-live="polite"></span>
-        </header>
-
+    <main>
         <section class="hero" id="home" aria-labelledby="birthday-title">
-            <div class="hero-copy">
-                <p class="eyebrow"><span aria-hidden="true">✦</span> TODAY IS ALL ABOUT YOU <span aria-hidden="true">✦</span></p>
-                <h1 id="birthday-title">Happy Birthday,<br><span>my dear Abhi</span><span class="title-heart" aria-hidden="true">♥</span></h1>
-                <p class="intro">To the one who makes ordinary days feel a little more magical — I hope today brings you all the love and happiness you deserve.</p>
-                <div class="hero-actions">
-                    <button class="primary-button" id="letter-open" type="button">
-                        Open your letter <span aria-hidden="true">♡</span>
+            <div class="hero-backdrop" aria-hidden="true"></div>
+            <div class="hero-grain" aria-hidden="true"></div>
+            <header class="topbar">
+                <a class="wordmark" href="#home" aria-label="Back to the beginning">
+                    <span class="wordmark-heart">♥</span> a little love note
+                </a>
+                <nav class="main-nav" aria-label="Birthday page">
+                    <a href="#letter">Your letter</a>
+                    <a href="#memories">Memories</a>
+                </nav>
+                <div class="topbar-actions">
+                    <button class="round-control" id="music-toggle" type="button" aria-label="Play birthday music" aria-pressed="false" title="Play music">
+                        <span class="music-icon" aria-hidden="true">♫</span>
                     </button>
-                    <a class="secondary-button" href="https://photos.app.goo.gl/CaZZz3vAyVFcVux66" target="_blank" rel="noopener noreferrer">
-                        Our memories <span aria-hidden="true">↗</span>
-                    </a>
+                    <button class="round-control fullscreen-control" id="fullscreen-toggle" type="button" aria-label="Enter full screen" title="Enter full screen">
+                        <span aria-hidden="true">⛶</span>
+                    </button>
                 </div>
-                <p class="little-note"><span aria-hidden="true">♡</span> A little surprise, made just for you</p>
+                <span class="visually-hidden" id="page-status" aria-live="polite"></span>
+            </header>
+
+            <div class="hero-content">
+                <p class="eyebrow"><span class="eyebrow-line"></span> A CELEBRATION OF YOU <span class="eyebrow-line"></span></p>
+                <h1 id="birthday-title">The world got<br>a little brighter<br>with <em>you</em> in it.</h1>
+                <p class="hero-name">Happy Birthday, <span>Abhi</span><span class="name-heart" aria-hidden="true">♥</span></p>
+                <p class="hero-copy">Here’s to the lovely, wonderful, one-of-a-kind person who makes my heart feel at home. Today, all the smiles are for you.</p>
+                <div class="hero-actions">
+                    <a class="button button-pink" href="#letter">Your birthday surprise <span aria-hidden="true">↓</span></a>
+                    <button class="button button-quiet" id="wish-button" type="button"><span aria-hidden="true">✦</span> Make a wish</button>
+                </div>
             </div>
 
-            <div class="birthday-art" aria-hidden="true">
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="heart-glow">♥</div>
-                <div class="floating-heart heart-one">♥</div>
-                <div class="floating-heart heart-two">♥</div>
-                <div class="floating-heart heart-three">✦</div>
-                <div class="art-caption">you make life<br><span>beautiful</span></div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-halo"></div>
+                <img class="hero-illustration" src="img2.png" alt="">
+                <div class="birthday-sticker"><span>made</span><strong>with<br>love</strong><span>just for you</span><b>♥</b></div>
+                <span class="hero-star star-one">✦</span>
+                <span class="hero-star star-two">✧</span>
+                <span class="hero-star star-three">✦</span>
+            </div>
+            <div class="hero-footer">
+                <span>FOR MY FAVORITE PERSON</span>
+                <a href="#letter">SCROLL TO OPEN <span aria-hidden="true">↓</span></a>
+                <span>MADE WITH LOVE <b>♥</b></span>
             </div>
         </section>
 
-        <footer class="page-footer">
-            <span>With all my love</span>
-            <span class="footer-divider" aria-hidden="true">·</span>
-            <span>Today and always <span class="footer-heart" aria-hidden="true">♥</span></span>
+        <div class="love-marquee" aria-label="Happy birthday, with all my love">
+            <div class="marquee-track" aria-hidden="true">
+                <span>HAPPY BIRTHDAY, BEAUTIFUL</span><b>♥</b><span>YOU DESERVE THE WORLD</span><b>✦</b><span>HAPPY BIRTHDAY, BEAUTIFUL</span><b>♥</b><span>YOU DESERVE THE WORLD</span><b>✦</b>
+            </div>
+        </div>
+
+        <section class="letter-section" id="letter" aria-labelledby="letter-heading">
+            <div class="section-kicker"><span>01</span> A NOTE FROM MY HEART</div>
+            <div class="letter-layout">
+                <div class="letter-heading">
+                    <p class="script-label">For you, always</p>
+                    <h2 id="letter-heading">A little note<br><em>for my Abhi</em></h2>
+                    <p class="letter-intro">Some things are too special for a quick text. So I made you a little space, filled with all the words I hope you carry with you.</p>
+                    <button class="button button-dark" id="letter-open" type="button">Open your letter <span aria-hidden="true">↗</span></button>
+                </div>
+                <article class="letter-card">
+                    <div class="letter-card-top"><span>DEAR ABHI,</span><span aria-hidden="true">♥ ♥ ♥</span></div>
+                    <div class="letter-card-body">
+                        <span class="giant-quote" aria-hidden="true">“</span>
+                        <p>May this year bring you soft mornings, loud laughter, beautiful surprises, and all the love your heart can hold.</p>
+                        <p>You make life sweeter just by being you. I’m so lucky to celebrate you.</p>
+                    </div>
+                    <div class="letter-card-bottom"><span>ALL MY LOVE,</span><span class="signature">YOURS ♥</span></div>
+                    <span class="card-flower" aria-hidden="true">✿</span>
+                </article>
+            </div>
+            <div class="wish-ribbon" aria-hidden="true"><span>MORE JOY</span><b>✦</b><span>MORE MAGIC</span><b>✦</b><span>MORE YOU</span><b>♥</b></div>
+        </section>
+
+        <section class="wishes-section" aria-labelledby="wishes-heading">
+            <div class="wishes-art">
+                <img src="img.png" alt="Colorful birthday balloons and stars floating through a festive night sky">
+                <span class="image-stamp" aria-hidden="true">HBD<br><b>♥</b></span>
+            </div>
+            <div class="wishes-copy">
+                <div class="section-kicker section-kicker-light"><span>02</span> YOUR NEXT TRIP AROUND THE SUN</div>
+                <h2 id="wishes-heading">May it be full<br>of <em>good things.</em></h2>
+                <p>More reasons to laugh until your cheeks hurt. More places that take your breath away. More little moments that turn into favorite memories.</p>
+                <div class="wish-list">
+                    <div><span class="wish-number">01</span><span>Days that feel like sunshine</span><span class="wish-spark">✦</span></div>
+                    <div><span class="wish-number">02</span><span>Dreams that find their way to you</span><span class="wish-spark">✦</span></div>
+                    <div><span class="wish-number">03</span><span>Love, laughter, and all your favorite things</span><span class="wish-spark">♥</span></div>
+                </div>
+                <button class="button button-outline" id="wish-button-bottom" type="button">Send a little birthday magic <span aria-hidden="true">✧</span></button>
+            </div>
+        </section>
+
+        <section class="memories-section" id="memories" aria-labelledby="memories-heading">
+            <div class="memories-top">
+                <div>
+                    <div class="section-kicker"><span>03</span> LITTLE MOMENTS, BIG LOVE</div>
+                    <h2 id="memories-heading">Our story looks<br><em>good on you.</em></h2>
+                </div>
+                <p>Every laugh, every little adventure, every moment I wish I could bottle up. Here’s to the memories we’ve made — and all the ones waiting for us.</p>
+            </div>
+            <div class="memory-gallery">
+                <div class="memory-frame frame-one">
+                    <img src="img2.png" alt="A dreamy illustration of the moon, stars, balloons and flowers">
+                    <span class="frame-caption">A little magic, just like you</span>
+                    <span class="frame-number">01 / ALWAYS</span>
+                </div>
+                <div class="memory-frame frame-two">
+                    <img src="img.png" alt="A colorful birthday sky filled with balloons and confetti">
+                    <span class="frame-caption">Here’s to more happy days</span>
+                    <span class="frame-number">02 / FOREVER</span>
+                </div>
+                <a class="memory-link" href="https://photos.app.goo.gl/CaZZz3vAyVFcVux66" target="_blank" rel="noopener noreferrer">
+                    <span class="memory-link-icon" aria-hidden="true">↗</span>
+                    <span class="memory-link-label">THE REAL ONES</span>
+                    <strong>See all<br>our memories</strong>
+                    <span class="memory-link-note">A little walk down our favorite lane</span>
+                </a>
+            </div>
+        </section>
+
+        <footer class="finale">
+            <span class="finale-stars" aria-hidden="true">✦ &nbsp; ✧ &nbsp; ♥ &nbsp; ✧ &nbsp; ✦</span>
+            <p>And a million more reasons<br>to celebrate <em>you.</em></p>
+            <span class="finale-signoff">HAPPY BIRTHDAY, ABHI <b>♥</b></span>
+            <a class="back-to-top" href="#home" aria-label="Back to top">↑</a>
         </footer>
     </main>
 
-    <dialog class="letter-dialog" id="birthday-letter" aria-labelledby="letter-title">
+    <dialog class="letter-dialog" id="birthday-letter" aria-labelledby="dialog-title">
         <button class="dialog-close" id="letter-close" type="button" aria-label="Close birthday letter">×</button>
-        <div class="letter-decoration" aria-hidden="true">♥</div>
-        <p class="eyebrow">A NOTE FOR YOU</p>
-        <h2 id="letter-title">To my favorite person,</h2>
-        <div class="letter-copy">
+        <p class="dialog-kicker">A LITTLE LOVE NOTE</p>
+        <h2 id="dialog-title">To my favorite person,</h2>
+        <div class="dialog-copy">
             <p>Happy birthday, Abhi. I hope you know how special you are — not just today, but in all the little moments in between.</p>
             <p>Thank you for the smiles, the memories, and the way you make everything feel brighter. May this new year bring you gentle days, big dreams, and every reason to laugh.</p>
             <p>Keep being wonderfully you. You deserve a birthday as lovely as your heart.</p>
         </div>
-        <p class="letter-signoff">Always yours, <span>with love ♥</span></p>
-        <a class="letter-memories" href="https://photos.app.goo.gl/CaZZz3vAyVFcVux66" target="_blank" rel="noopener noreferrer">Revisit our memories <span aria-hidden="true">↗</span></a>
+        <p class="dialog-signoff">Always yours, <span>with love ♥</span></p>
+        <a class="dialog-memories" href="https://photos.app.goo.gl/CaZZz3vAyVFcVux66" target="_blank" rel="noopener noreferrer">Revisit our memories <span aria-hidden="true">↗</span></a>
     </dialog>
 
     <audio id="birthday-music" src="aud.mp3" preload="none" loop></audio>
