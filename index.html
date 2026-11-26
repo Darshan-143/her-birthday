@@ -1,185 +1,87 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>HBD love</title>	    
-    <link type="text/css" rel="stylesheet" href="file/default.css">
-    <script type="text/javascript" src="file/jquery.min.js"></script>
-    <script type="text/javascript" src="file/jscex.min.js"></script>
-    <script type="text/javascript" src="file/jscex-parser.js"></script>
-    <script type="text/javascript" src="file/jscex-jit.js"></script>
-    <script type="text/javascript" src="file/jscex-builderbase.min.js"></script>
-    <script type="text/javascript" src="file/jscex-async.min.js"></script>
-    <script type="text/javascript" src="file/jscex-async-powerpack.min.js"></script>
-    <script type="text/javascript" src="file/function.js" charset="utf-8"></script>
-    <script type="text/javascript" src="file/love.js" charset="utf-8"></script>
-    <script>
-        function playAudio() {
-            var audio = document.getElementById("myAudio");
-            audio.play();
-        }
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#190c21">
+    <meta name="description" content="A little birthday surprise made with love for Abhi.">
+    <title>For Abhi, with love</title>
+    <link rel="stylesheet" href="file/default.css">
+    <script src="file/birthday.js" defer></script>
 </head>
 <body>
-    <div id="main">
-        <div id="error"><a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a> (<a href="http://firefox.com.cn/download/">Firefox</a>)</div>
-        <audio autoplay="autoplay" height="100" width="100" id="myAudio">
-            <source src="aud.mp3" type="audio/mp3" />
-            <embed height="100" width="100" src="aud.mp3" />
-        </audio>
-        <div id="wrap">
-            <div id="text">
-                <div id="code">
-                    <span class="say">Hey you Abhi 💞</span><br>
-                    <span class="say">Happy Birthday  My dear abhilipsa 💌🎈</span><br>
-                    <span class="say">May God bless you 🍀</span><br>
-                    <span class="say">And give u many happiness 💕</span><br>
-                    <span class="say">Just saying... you're pretty awesome ❤️</span><br>
-                    <span class="say">Sending good vibes and maybe a wink 😏</span><br>
-                    <span class="say">Hope u have a great day today ❤️😘</span><br>
-					<span class="say">If you want to visit some of our great memories please click in this link
-						https://photos.app.goo.gl/CaZZz3vAyVFcVux66❤️😘</span><br>
+    <main class="birthday-page">
+        <div class="ambient ambient-one" aria-hidden="true"></div>
+        <div class="ambient ambient-two" aria-hidden="true"></div>
+        <div class="sparkles" aria-hidden="true">✦ <span>✧</span> · ✦ · <span>✧</span></div>
+
+        <header class="topbar">
+            <a class="signature" href="#home" aria-label="Back to the birthday greeting">
+                <span class="signature-heart" aria-hidden="true">♥</span>
+                <span>made for you</span>
+            </a>
+            <div class="topbar-actions">
+                <button class="icon-button" id="music-toggle" type="button" aria-label="Play birthday music" aria-pressed="false">
+                    <span aria-hidden="true">♫</span>
+                    <span class="button-label">Music</span>
+                </button>
+                <button class="icon-button" id="fullscreen-toggle" type="button" aria-label="Enter full screen">
+                    <span aria-hidden="true">⛶</span>
+                    <span class="button-label">Full screen</span>
+                </button>
+            </div>
+            <span class="visually-hidden" id="page-status" aria-live="polite"></span>
+        </header>
+
+        <section class="hero" id="home" aria-labelledby="birthday-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span aria-hidden="true">✦</span> TODAY IS ALL ABOUT YOU <span aria-hidden="true">✦</span></p>
+                <h1 id="birthday-title">Happy Birthday,<br><span>my dear Abhi</span><span class="title-heart" aria-hidden="true">♥</span></h1>
+                <p class="intro">To the one who makes ordinary days feel a little more magical — I hope today brings you all the love and happiness you deserve.</p>
+                <div class="hero-actions">
+                    <button class="primary-button" id="letter-open" type="button">
+                        Open your letter <span aria-hidden="true">♡</span>
+                    </button>
+                    <a class="secondary-button" href="https://photos.app.goo.gl/CaZZz3vAyVFcVux66" target="_blank" rel="noopener noreferrer">
+                        Our memories <span aria-hidden="true">↗</span>
+                    </a>
                 </div>
+                <p class="little-note"><span aria-hidden="true">♡</span> A little surprise, made just for you</p>
             </div>
-            <div id="clock-box">
-                <span id="clock">577 days 0 hours 0 minutes 0 seconds</span> <!-- Change to "6940 days..." if needed -->
+
+            <div class="birthday-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="heart-glow">♥</div>
+                <div class="floating-heart heart-one">♥</div>
+                <div class="floating-heart heart-two">♥</div>
+                <div class="floating-heart heart-three">✦</div>
+                <div class="art-caption">you make life<br><span>beautiful</span></div>
             </div>
-            <canvas id="canvas" width="1100" height="680"></canvas>
+        </section>
+
+        <footer class="page-footer">
+            <span>With all my love</span>
+            <span class="footer-divider" aria-hidden="true">·</span>
+            <span>Today and always <span class="footer-heart" aria-hidden="true">♥</span></span>
+        </footer>
+    </main>
+
+    <dialog class="letter-dialog" id="birthday-letter" aria-labelledby="letter-title">
+        <button class="dialog-close" id="letter-close" type="button" aria-label="Close birthday letter">×</button>
+        <div class="letter-decoration" aria-hidden="true">♥</div>
+        <p class="eyebrow">A NOTE FOR YOU</p>
+        <h2 id="letter-title">To my favorite person,</h2>
+        <div class="letter-copy">
+            <p>Happy birthday, Abhi. I hope you know how special you are — not just today, but in all the little moments in between.</p>
+            <p>Thank you for the smiles, the memories, and the way you make everything feel brighter. May this new year bring you gentle days, big dreams, and every reason to laugh.</p>
+            <p>Keep being wonderfully you. You deserve a birthday as lovely as your heart.</p>
         </div>
-    </div>
+        <p class="letter-signoff">Always yours, <span>with love ♥</span></p>
+        <a class="letter-memories" href="https://photos.app.goo.gl/CaZZz3vAyVFcVux66" target="_blank" rel="noopener noreferrer">Revisit our memories <span aria-hidden="true">↗</span></a>
+    </dialog>
 
-    <script>
-    (function() {
-        var canvas = $('#canvas');
-		
-        if (!canvas[0].getContext) {
-            $("#error").show();
-            return false;
-        }
-
-        var width = canvas.width();
-        var height = canvas.height();        
-        canvas.attr("width", width);
-        canvas.attr("height", height);
-
-        var opts = {
-            seed: {
-                x: width / 2 - 20,
-                color: "rgb(190, 26, 37)",
-                scale: 2
-            },
-            branch: [
-                [535, 680, 570, 250, 500, 200, 30, 100, [
-                    [540, 500, 455, 417, 340, 400, 13, 100, [
-                        [450, 435, 434, 430, 394, 395, 2, 40]
-                    ]],
-                    [550, 445, 600, 356, 680, 345, 12, 100, [
-                        [578, 400, 648, 409, 661, 426, 3, 80]
-                    ]],
-                    [539, 281, 537, 248, 534, 217, 3, 40],
-                    [546, 397, 413, 247, 328, 244, 9, 80, [
-                        [427, 286, 383, 253, 371, 205, 2, 40],
-                        [498, 345, 435, 315, 395, 330, 4, 60]
-                    ]],
-                    [546, 357, 608, 252, 678, 221, 6, 100, [
-                        [590, 293, 646, 277, 648, 271, 2, 80]
-                    ]]
-                ]] 
-            ],
-            bloom: {
-                num: 700,
-                width: 1080,
-                height: 650,
-            },
-            footer: {
-                width: 1200,
-                height: 5,
-                speed: 10,
-            }
-        }
-
-        var tree = new Tree(canvas[0], width, height, opts);
-        var seed = tree.seed;
-        var foot = tree.footer;
-        var hold = 1;
-
-        canvas.click(function(e) {
-            playAudio();
-            var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
-            if (seed.hover(x, y)) {
-                hold = 0; 
-                canvas.unbind("click");
-                canvas.unbind("mousemove");
-                canvas.removeClass('hand');
-            }
-        }).mousemove(function(e) {
-            var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
-            canvas.toggleClass('hand', seed.hover(x, y));
-        });
-
-        var seedAnimate = eval(Jscex.compile("async", function () {
-            seed.draw();
-            while (hold) {
-                $await(Jscex.Async.sleep(10));
-            }
-            while (seed.canScale()) {
-                seed.scale(0.95);
-                $await(Jscex.Async.sleep(10));
-            }
-            while (seed.canMove()) {
-                seed.move(0, 2);
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
-            }
-        }));
-
-        var growAnimate = eval(Jscex.compile("async", function () {
-            do {
-                tree.grow();
-                $await(Jscex.Async.sleep(10));
-            } while (tree.canGrow());
-        }));
-
-        var flowAnimate = eval(Jscex.compile("async", function () {
-            do {
-                tree.flower(2);
-                $await(Jscex.Async.sleep(10));
-            } while (tree.canFlower());
-        }));
-
-        var moveAnimate = eval(Jscex.compile("async", function () {
-            tree.snapshot("p1", 240, 0, 610, 680);
-            while (tree.move("p1", 500, 0)) {
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
-            }
-            foot.draw();
-            tree.snapshot("p2", 500, 0, 610, 680);
-
-            canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
-            canvas.css("background", "#ffe");
-            $await(Jscex.Async.sleep(300));
-            canvas.css("background", "none");
-        }));
-
-        var textAnimate = eval(Jscex.compile("async", function () {
-            $("#code").show().typewriter();
-        }));
-	    
-        var runAsync = eval(Jscex.compile("async", function () {
-            $await(seedAnimate());
-            $await(growAnimate());
-            $await(flowAnimate());
-            $await(moveAnimate());
-            textAnimate().start();
-        }));
-
-        runAsync().start();
-    })();
-    </script>
+    <audio id="birthday-music" src="aud.mp3" preload="none" loop></audio>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
 </body>
 </html>
