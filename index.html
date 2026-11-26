@@ -7,7 +7,9 @@
     <meta name="description" content="A birthday celebration made with love for Abhi.">
     <title>Happy Birthday, Abhi ♥</title>
     <link rel="stylesheet" href="file/default.css">
+    <script src="file/love.js" defer></script>
     <script src="file/birthday.js" defer></script>
+    <script src="file/tree-animation.js" defer></script>
 </head>
 <body>
     <main>
@@ -20,11 +22,13 @@
                 </a>
                 <nav class="main-nav" aria-label="Birthday page">
                     <a href="#letter">Your letter</a>
+                    <a href="#tree">The tree</a>
                     <a href="#memories">Memories</a>
                 </nav>
                 <div class="topbar-actions">
-                    <button class="round-control" id="music-toggle" type="button" aria-label="Play birthday music" aria-pressed="false" title="Play music">
+                    <button class="round-control music-control" id="music-toggle" type="button" aria-label="Play birthday music" aria-pressed="false" title="Play birthday music">
                         <span class="music-icon" aria-hidden="true">♫</span>
+                        <span class="control-label">Music</span>
                     </button>
                     <button class="round-control fullscreen-control" id="fullscreen-toggle" type="button" aria-label="Enter full screen" title="Enter full screen">
                         <span aria-hidden="true">⛶</span>
@@ -88,10 +92,18 @@
             <div class="wish-ribbon" aria-hidden="true"><span>MORE JOY</span><b>✦</b><span>MORE MAGIC</span><b>✦</b><span>MORE YOU</span><b>♥</b></div>
         </section>
 
-        <section class="wishes-section" aria-labelledby="wishes-heading">
-            <div class="wishes-art">
-                <img src="img.png" alt="Colorful birthday balloons and stars floating through a festive night sky">
-                <span class="image-stamp" aria-hidden="true">HBD<br><b>♥</b></span>
+        <section class="wishes-section" id="tree" aria-labelledby="wishes-heading">
+            <div class="tree-stage">
+                <div class="tree-stage-heading"><span>LET A LITTLE LOVE GROW</span><span aria-hidden="true">✦</span></div>
+                <div class="tree-canvas-wrap">
+                    <canvas id="love-tree" width="1100" height="680" aria-label="An animated heart tree that blooms when you press the button"></canvas>
+                    <div class="tree-prompt" id="tree-prompt">
+                        <span aria-hidden="true">♥</span>
+                        <p>A little love takes time to grow.</p>
+                    </div>
+                </div>
+                <button class="tree-button" id="tree-grow" type="button">Let it bloom <span aria-hidden="true">✧</span></button>
+                <p class="tree-status" id="tree-status" aria-live="polite">A birthday wish, growing just for you.</p>
             </div>
             <div class="wishes-copy">
                 <div class="section-kicker section-kicker-light"><span>02</span> YOUR NEXT TRIP AROUND THE SUN</div>
@@ -155,7 +167,7 @@
         <a class="dialog-memories" href="https://photos.app.goo.gl/CaZZz3vAyVFcVux66" target="_blank" rel="noopener noreferrer">Revisit our memories <span aria-hidden="true">↗</span></a>
     </dialog>
 
-    <audio id="birthday-music" src="aud.mp3" preload="none" loop></audio>
+    <audio id="birthday-music" src="aud.mp3" preload="auto" loop playsinline></audio>
     <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
 </body>
 </html>

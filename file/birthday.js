@@ -10,6 +10,8 @@ const pageStatus = document.getElementById("page-status");
 const confettiLayer = document.getElementById("confetti-layer");
 let confettiTimeout;
 
+document.addEventListener("birthday:celebrate", launchConfetti);
+
 openLetterButton.addEventListener("click", () => {
     letter.showModal();
     launchConfetti();
@@ -28,23 +30,36 @@ letter.addEventListener("click", (event) => {
 
 musicButton.addEventListener("click", async () => {
     if (music.paused) {
-        try {
-            await music.play();
-            musicButton.setAttribute("aria-pressed", "true");
-            musicButton.setAttribute("aria-label", "Pause birthday music");
-            pageStatus.textContent = "Birthday music is playing.";
-        } catch {
-            pageStatus.textContent = "Music could not be played. Please try again.";
-        }
+        await startBirthdayMusic();
     } else {
         music.pause();
     }
 });
 
+document.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest("#music-toggle") && music.paused) {
+        startBirthdayMusic();
+    }
+}, { once: true });
+
+music.addEventListener("playing", () => {
+    musicButton.setAttribute("aria-pressed", "true");
+    musicButton.setAttribute("aria-label", "Pause birthday music");
+    musicButton.title = "Pause birthday music";
+    musicButton.querySelector(".control-label").textContent = "Playing";
+    pageStatus.textContent = "Birthday music is playing.";
+});
+
 music.addEventListener("pause", () => {
     musicButton.setAttribute("aria-pressed", "false");
     musicButton.setAttribute("aria-label", "Play birthday music");
+    musicButton.title = "Play birthday music";
+    musicButton.querySelector(".control-label").textContent = "Music";
     pageStatus.textContent = "Birthday music is paused.";
+});
+
+music.addEventListener("error", () => {
+    pageStatus.textContent = "Birthday music could not be loaded. Please try again.";
 });
 
 fullscreenButton.addEventListener("click", async () => {
@@ -63,8 +78,9 @@ fullscreenButton.addEventListener("click", async () => {
 
 document.addEventListener("fullscreenchange", () => {
     const isFullscreen = Boolean(document.fullscreenElement);
-    fullscreenButton.setAttribute("aria-label", isFullscreen ? "Exit full screen" : "Enter full screen");
-    fullscreenButton.querySelector(".button-label").textContent = isFullscreen ? "Exit full screen" : "Full screen";
+    const label = isFullscreen ? "Exit full screen" : "Enter full screen";
+    fullscreenButton.setAttribute("aria-label", label);
+    fullscreenButton.title = label;
     pageStatus.textContent = isFullscreen ? "Full screen enabled." : "Full screen closed.";
 });
 
@@ -94,4 +110,13 @@ function launchConfetti() {
 function sendBirthdayWish() {
     launchConfetti();
     pageStatus.textContent = "A little birthday magic, sent with love.";
+}
+
+async function startBirthdayMusic() {
+    try {
+        await music.play();
+    } catch (error) {
+        pageStatus.textContent = "Music did not start. Tap the music button to try again.";
+        console.error("Birthday music playback failed.", error);
+    }
 }
